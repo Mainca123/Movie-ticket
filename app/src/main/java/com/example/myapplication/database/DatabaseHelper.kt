@@ -11,7 +11,7 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
     companion object {
         private const val DATABASE_NAME = "QLRapChieuPhim.db"
-        private const val DATABASE_VERSION = 13 // Incremented for enriched synopses
+        private const val DATABASE_VERSION = 14 // Updated Dec 2026 schedule & team accounts
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -27,8 +27,8 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
 
         db.beginTransaction()
         try {
-            // Seed Vouchers
-            db.execSQL("INSERT INTO Voucher (MaVoucher, NoiDung, GiaTri, HSD) VALUES ('BETA20', 'Giảm 20% cho thành viên mới', 0.2, '2026-12-31'), ('CINEMA10', 'Giảm 10% cho hóa đơn trên 200k', 0.1, '2026-06-30')")
+            // Seed Vouchers (Valid in Dec 2026)
+            db.execSQL("INSERT INTO Voucher (MaVoucher, NoiDung, GiaTri, HSD) VALUES ('BETA20', 'Giảm 20% cho thành viên mới', 0.2, '2026-12-31'), ('CINEMA10', 'Giảm 10% cho hóa đơn trên 200k', 0.1, '2026-12-31')")
             
             // Seed Rooms
             db.execSQL("INSERT INTO PhongChieu (MaPhong, TenPhong, SoGhe) VALUES ('P01', 'Phòng 1', 40), ('P02', 'Phòng 2', 40), ('P03', 'Phòng 3', 40)")
@@ -70,44 +70,53 @@ class DatabaseHelper(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME
                 db.execSQL("INSERT INTO Phim (MaPhim, TenPhim, TheLoai, ThoiLuong, NgayKhoiChieu, HinhAnh, DaoDien, DienVien, MoTa) VALUES ('${m[0]}', '${m[1]}', '${m[2]}', ${m[3]}, '${m[4]}', '${m[5]}', '${m[6]}', '${m[7]}', '${m[8]}')")
             }
 
-            // Seed Showtimes (Comprehensive for ALL 20 Movies)
-            val dates = listOf("2026-06-15", "2026-06-16", "2026-06-17", "2026-06-18", "2026-06-19")
+            // Seed Showtimes (Dec 2026 — 40 non-overlapping showtimes across 20 movies, 3 rooms, 5 days)
+            val dates = listOf("2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23")
             val times = listOf("09:00:00", "12:00:00", "15:00:00", "18:00:00", "21:00:00", "23:00:00")
+            val usedSlots = mutableSetOf<String>()
             var stCount = 1
             for (i in 1..20) {
                 val mId = "P${String.format("%03d", i)}"
-                // Each movie gets 2 showtimes
+                // Each movie gets 2 showtimes with unique (room, date, time)
                 for (j in 0..1) {
-                    val dateIdx = (i + j) % dates.size
-                    val timeIdx = (i * 2 + j) % times.size
-                    val rId = "P0${(stCount % 3) + 1}"
+                    var offset = 0
+                    var dateStr: String
+                    var t: String
+                    var rId: String
+                    while (true) {
+                        val slotIndex = (stCount - 1) + offset
+                        dateStr = dates[slotIndex % dates.size]
+                        t = times[(slotIndex / dates.size) % times.size]
+                        rId = "P0${((slotIndex / (dates.size * times.size)) % 3) + 1}"
+                        val key = "${rId}_${dateStr}_${t}"
+                        if (usedSlots.add(key)) break
+                        offset++
+                    }
                     val scId = "SC${String.format("%03d", stCount)}"
-                    val t = times[timeIdx]
-                    
                     val price = when {
                         t.startsWith("09") || t.startsWith("12") -> 75000.0
                         t.startsWith("21") || t.startsWith("23") -> 110000.0
                         rId == "P03" -> 105000.0
                         else -> 90000.0
                     }
-                    
-                    db.execSQL("INSERT INTO SuatChieu (MaSuatChieu, MaPhim, MaPhong, GioChieu, GiaVe, TrangThai) VALUES ('$scId', '$mId', '$rId', '${dates[dateIdx]} $t', $price, 'Đang chiếu')")
+                    db.execSQL("INSERT INTO SuatChieu (MaSuatChieu, MaPhim, MaPhong, GioChieu, GiaVe, TrangThai) VALUES ('$scId', '$mId', '$rId', '$dateStr $t', $price, 'Đang chiếu')")
                     stCount++
                 }
             }
 
-            // Seed Admin and Customers (REWRITTEN)
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK001', 'admin1', 'chungbc@gmail.com', '0912345678', '123456', 'Quản lý tất cả', 'Bùi Cao Chung', 'Nam')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK002', 'admin2', 'nam@gmail.com', '0912345679', '123456', 'Quản lý vé, Quản lý hóa đơn', 'Nguyễn Văn Nam', 'Nam')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK003', 'admin3', 'khanh@gmail.com', '0912345680', '123456', 'Quản lý phim, Quản lý suất chiếu', 'Trần Quốc Khánh', 'Nam')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK004', 'admin4', 'nga@gmail.com', '0912345681', '123456', 'Quản lý khách hàng', 'Lê Thị Nga', 'Nữ')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK005', 'admin5', 'quan@gmail.com', '0912345682', '123456', 'Quản lý tất cả', 'Phạm Minh Quân', 'Nam')")
-            
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH001', 'customer1', 'huy@gmail.com', '0988001122', '123456', 'user', 'Hoàng Quang Huy', 'Nam')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH002', 'customer2', 'hien@gmail.com', '0988777666', '123456', 'user', 'Vũ Thu Hiền', 'Nữ')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH003', 'customer3', 'tung@gmail.com', '0977111222', '123456', 'user', 'Đỗ Thanh Tùng', 'Nam')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH004', 'customer4', 'anle@gmail.com', '0966555444', '123456', 'user', 'Lê Văn An', 'Nam')")
-            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH005', 'customer5', 'maingt@gmail.com', '0955333444', '123456', 'user', 'Nguyễn Thị Mai', 'Nữ')")
+            // Seed 5 Team Member Admin Accounts (Nhóm 402 - Lớp 20261IT6029004)
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK001', 'chinh_admin', 'chinhgs@haui.edu.vn', '0912345601', '123456', 'Quản lý tất cả', 'Giàng Seo Chính', 'Nam')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK002', 'tuan_phim', 'tuannc@haui.edu.vn', '0912345602', '123456', 'Quản lý phim, Quản lý suất chiếu', 'Nguyễn Công Tuấn', 'Nam')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK003', 'dong_ve', 'dongps@haui.edu.vn', '0912345603', '123456', 'Quản lý vé, Quản lý hóa đơn', 'Phùng Sơn Đông', 'Nam')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK004', 'nam_khach', 'namcv@haui.edu.vn', '0912345604', '123456', 'Quản lý khách hàng', 'Cà Văn Nam', 'Nam')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('TK005', 'khanh_admin', 'khanhnn@haui.edu.vn', '0912345605', '123456', 'Quản lý tất cả', 'Nguyễn Ninh Khánh', 'Nam')")
+
+            // Seed 5 Simulated Customer Accounts
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH001', 'khach_huy', 'huy.hq@gmail.com', '0988001122', '123456', 'user', 'Hoàng Quang Huy', 'Nam')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH002', 'khach_hien', 'hien.vt@gmail.com', '0988777666', '123456', 'user', 'Vũ Thu Hiền', 'Nữ')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH003', 'khach_tung', 'tung.dt@gmail.com', '0977111222', '123456', 'user', 'Đỗ Thanh Tùng', 'Nam')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH004', 'khach_an', 'an.lv@gmail.com', '0966555444', '123456', 'user', 'Lê Văn An', 'Nam')")
+            db.execSQL("INSERT INTO TaiKhoan (Id, Username, Email, Phone, Password, Role, Name, Sex) VALUES ('KH005', 'khach_mai', 'mai.nt@gmail.com', '0955333444', '123456', 'user', 'Nguyễn Thị Mai', 'Nữ')")
 
             db.setTransactionSuccessful()
         } finally { db.endTransaction() }

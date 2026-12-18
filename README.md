@@ -108,16 +108,28 @@ app/src/main/
 
 ---
 
-## 8. Tài khoản mẫu & Mã ưu đãi thử nghiệm
+## 8. Tài khoản mẫu & Mã ưu đãi thử nghiệm (Dữ liệu tháng 12/2026)
 
-*(Mật khẩu mặc định cho tất cả tài khoản mẫu: **`123456`**)*
+*(Mật khẩu mặc định cho tất cả tài khoản mẫu: **`123456`** — Lịch chiếu khởi tạo từ `19/12/2026` đến `23/12/2026`, không trùng phòng/giờ)*
 
-| Tài khoản | Vai trò (Role) | Phạm vi sử dụng |
-| :--- | :--- | :--- |
-| `customer1` – `customer5` | `user` | Phân hệ Khách hàng (đặt vé, ưu đãi, xem vé QR, hồ sơ) |
-| `admin1`, `admin5` | `Quản lý tất cả` | Toàn quyền 7 phân hệ quản trị |
-| `admin2` | `Quản lý vé, Quản lý hóa đơn` | Kiểm thử phân quyền Vé & Hóa đơn |
-| `admin3` | `Quản lý phim, Quản lý suất chiếu` | Kiểm thử phân quyền Phim & Suất chiếu |
-| `admin4` | `Quản lý khách hàng` | Kiểm thử phân quyền Khách hàng |
+### 5 tài khoản Quản trị viên (5 thành viên Nhóm 402)
 
-**Mã ưu đãi mẫu:** `BETA20` *(giảm 20%)* · `CINEMA10` *(giảm 10%)*
+| ID | Tên đăng nhập | Họ và tên | Vai trò (Role) | Phạm vi sử dụng |
+| :---: | :--- | :--- | :--- | :--- |
+| `TK001` | `chinh_admin` | Giàng Seo Chính | `Quản lý tất cả` | Toàn quyền 7 phân hệ quản trị |
+| `TK002` | `tuan_phim` | Nguyễn Công Tuấn | `Quản lý phim, Quản lý suất chiếu` | Quản lý Phim & Suất chiếu |
+| `TK003` | `dong_ve` | Phùng Sơn Đông | `Quản lý vé, Quản lý hóa đơn` | Quản lý Vé & Hóa đơn |
+| `TK004` | `nam_khach` | Cà Văn Nam | `Quản lý khách hàng` | Quản lý Khách hàng |
+| `TK005` | `khanh_admin` | Nguyễn Ninh Khánh | `Quản lý tất cả` | Toàn quyền 7 phân hệ quản trị |
+
+### 5 tài khoản Khách hàng mô phỏng
+
+| ID | Tên đăng nhập | Họ và tên | Vai trò |
+| :---: | :--- | :--- | :--- |
+| `KH001` | `khach_huy` | Hoàng Quang Huy | `user` |
+| `KH002` | `khach_hien` | Vũ Thu Hiền | `user` |
+| `KH003` | `khach_tung` | Đỗ Thanh Tùng | `user` |
+| `KH004` | `khach_an` | Lê Văn An | `user` |
+| `KH005` | `khach_mai` | Nguyễn Thị Mai | `user` |
+
+**Mã ưu đãi mẫu (HSD `31/12/2026`):** `BETA20` *(giảm 20%)* · `CINEMA10` *(giảm 10%)*
