@@ -43,4 +43,17 @@
             app:menu="@menu/bottom_nav_menu" />
     </com.google.android.material.card.MaterialCardView>
 
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabChatbot"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:src="@drawable/ic_ai_chat"
+        app:backgroundTint="@color/accent_orange"
+        app:tint="@color/white"
+        app:elevation="18dp"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation_card"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:contentDescription="Chat with AI" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

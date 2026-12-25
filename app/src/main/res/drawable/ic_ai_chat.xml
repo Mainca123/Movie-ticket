@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Modern chat bubble with AI sparkle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M20,2 L4,2 C2.9,2 2,2.9 2,4 L2,22 L6,18 L20,18 C21.1,18 22,17.1 22,16 L22,4 C22,2.9 21.1,2 20,2 Z M12,14.5 L10.9,11.6 L8,10.5 L10.9,9.4 L12,6.5 L13.1,9.4 L16,10.5 L13.1,11.6 Z M16.8,7.8 L16.3,6.5 L15,6 L16.3,5.5 L16.8,4.2 L17.3,5.5 L18.6,6 L17.3,6.5 Z" />
+</vector>

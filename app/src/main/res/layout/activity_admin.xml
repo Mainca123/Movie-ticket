@@ -37,7 +37,7 @@
         android:layout_height="match_parent"
         android:layout_gravity="start"
         android:background="#FFFFFF"
-        app:itemIconTint="#0B4C5F"
+        app:itemIconTint="@color/primary_brand"
         app:itemTextColor="#333333"
         app:headerLayout="@layout/nav_header_admin"
         app:menu="@menu/admin_drawer_menu" />

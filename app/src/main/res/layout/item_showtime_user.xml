@@ -63,12 +63,13 @@
                 android:textSize="14sp" />
 
             <TextView
+                android:id="@+id/tvUserSTSeatTypes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Standard Experience"
+                android:layout_marginTop="4dp"
+                android:text="Thường 90.000đ • VIP 110.000đ"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <TextView
@@ -76,9 +77,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-black"
-            android:text="95k"
-            android:textColor="@color/cinema_gold"
-            android:textSize="18sp" />
+            android:text="Từ 90.000đ"
+            android:textColor="@color/accent_orange"
+            android:textSize="14sp" />
 
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

@@ -5,9 +5,9 @@
     android:layout_height="match_parent"
     android:background="@color/bg_main"
     android:orientation="vertical"
-    android:paddingTop="56dp"
-    android:paddingBottom="80dp">
+    android:paddingTop="56dp">
 
+    <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -21,59 +21,148 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             app:backgroundTint="@color/white"
-            app:icon="@android:drawable/ic_menu_revert"
+            app:icon="@drawable/ic_arrow_back"
             app:iconPadding="0dp"
-            app:iconSize="18dp"
+            app:iconSize="20dp"
             app:iconTint="@color/primary_brand" />
 
-        <TextView
-            android:id="@+id/tvSelectedMovieTitle"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-black"
-            android:maxLines="1"
-            android:text="Lịch chiếu"
-            android:textColor="@color/text_primary"
-            android:textSize="20sp" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSelectedMovieTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-black"
+                android:maxLines="1"
+                android:text="Lịch chiếu"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Chọn rạp chiếu rồi chọn ngày &amp; khung giờ"
+                android:textColor="@color/text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
     </LinearLayout>
 
+    <!-- Step 1: Select Cinema -->
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
+        android:layout_marginTop="24dp"
         android:fontFamily="sans-serif-black"
         android:paddingHorizontal="24dp"
-        android:text="Chọn ngày chiếu"
+        android:text="1. Chọn rạp chiếu"
         android:textColor="@color/text_primary"
         android:textSize="16sp" />
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvUserDates"
+        android:id="@+id/rvUserCinemas"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:clipToPadding="false"
         android:paddingHorizontal="24dp" />
 
-    <TextView
+    <!-- Prompt shown before user picks a cinema -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardSelectCinemaPrompt"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp"
-        android:fontFamily="sans-serif-black"
-        android:paddingHorizontal="24dp"
-        android:text="Chọn suất chiếu"
-        android:textColor="@color/text_primary"
-        android:textSize="16sp" />
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="28dp"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="18dp"
+        app:cardElevation="2dp"
+        app:strokeColor="#E2E8F0"
+        app:strokeWidth="1dp">
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvUserShowtimes"
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="28dp">
+
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:contentDescription="Chọn rạp"
+                android:src="@drawable/ic_cinema_logo" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="sans-serif-black"
+                android:text="Chọn rạp để xem giờ chiếu"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="Hãy chọn 1 cụm rạp HAUI Cinemas ở phía trên để hiển thị lịch chiếu và giá vé Thường / VIP / Couple."
+                android:textColor="@color/text_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Step 2 & 3: Dates & Showtimes (shown after picking a cinema) -->
+    <LinearLayout
+        android:id="@+id/layoutDateAndShowtimes"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="12dp"
-        android:clipToPadding="false"
-        android:paddingBottom="16dp" />
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:fontFamily="sans-serif-black"
+            android:paddingHorizontal="24dp"
+            android:text="2. Chọn ngày chiếu"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvUserDates"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:clipToPadding="false"
+            android:paddingHorizontal="24dp" />
+
+        <TextView
+            android:id="@+id/tvShowtimeSectionTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:fontFamily="sans-serif-black"
+            android:paddingHorizontal="24dp"
+            android:text="3. Chọn giờ chiếu"
+            android:textColor="@color/text_primary"
+            android:textSize="16sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvUserShowtimes"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="24dp" />
+    </LinearLayout>
 </LinearLayout>

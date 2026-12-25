@@ -3,31 +3,35 @@
     <group android:checkableBehavior="single">
         <item
             android:id="@+id/nav_home"
-            android:icon="@drawable/home"
+            android:icon="@drawable/ic_nav_home"
             android:title="Trang chủ" />
         <item
             android:id="@+id/nav_movie"
-            android:icon="@drawable/movie"
+            android:icon="@drawable/ic_nav_movies"
             android:title="Quản lý phim" />
         <item
             android:id="@+id/nav_showtime"
-            android:icon="@drawable/movie_projector"
+            android:icon="@drawable/ic_admin_showtime"
             android:title="Quản lý suất chiếu" />
         <item
+            android:id="@+id/nav_combo"
+            android:icon="@drawable/ic_admin_combo"
+            android:title="Quản lý bỏng &amp; nước" />
+        <item
             android:id="@+id/nav_account"
-            android:icon="@drawable/account"
+            android:icon="@drawable/ic_admin_account"
             android:title="Quản lý tài khoản" />
         <item
             android:id="@+id/nav_ticket"
-            android:icon="@drawable/id_movie"
+            android:icon="@drawable/ic_nav_tickets"
             android:title="Quản lý vé" />
         <item
             android:id="@+id/nav_invoice"
-            android:icon="@drawable/money"
+            android:icon="@drawable/ic_admin_invoice"
             android:title="Quản lý đơn" />
         <item
             android:id="@+id/nav_customer"
-            android:icon="@drawable/khachhang"
+            android:icon="@drawable/ic_admin_customer"
             android:title="Quản lý khách hàng" />
     </group>
 
@@ -35,8 +39,8 @@
         <menu>
             <item
                 android:id="@+id/nav_logout"
-                android:icon="@drawable/exit"
-                android:title="Logout" />
+                android:icon="@drawable/ic_logout"
+                android:title="Đăng xuất" />
         </menu>
     </item>
 </menu>

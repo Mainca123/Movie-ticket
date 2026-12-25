@@ -1,7 +1,16 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.devtools.ksp)
+}
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(FileInputStream(localPropertiesFile))
 }
 
 android {
@@ -9,6 +18,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
+        val geminiApiKey = localProperties.getProperty("GEMINI_API_KEY") ?: ""
+        buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        val youtubeApiKey = localProperties.getProperty("YOUTUBE_API_KEY") ?: ""
+        buildConfigField("String", "YOUTUBE_API_KEY", "\"$youtubeApiKey\"")
+
         applicationId = "com.example.myapplication"
         minSdk = 24
         targetSdk = 35
@@ -64,6 +78,9 @@ dependencies {
     // QR Code Generation
     implementation("com.journeyapps:zxing-android-embedded:4.3.0")
     implementation("com.google.zxing:core:3.5.3")
+
+    // YouTube PlayerView
+    implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:13.1.0")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

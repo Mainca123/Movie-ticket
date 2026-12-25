@@ -64,6 +64,15 @@
             android:textColor="#424242" />
 
         <TextView
+            android:id="@+id/tvDialogInvoiceNote"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Ghi chú: Không có"
+            android:textColor="#475569"
+            android:textSize="13sp" />
+
+        <TextView
             android:id="@+id/tvDialogInvoiceTotal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

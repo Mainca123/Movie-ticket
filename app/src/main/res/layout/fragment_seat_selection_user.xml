@@ -1,209 +1,431 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_main"
-    android:paddingTop="56dp">
+    android:background="@color/white"
+    android:orientation="vertical">
 
+    <!-- Light Surface Top App Bar -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/layoutBottomPayment"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:background="@color/bg_surface_variant"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="46dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBackSeat"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            app:backgroundTint="@color/white"
+            app:icon="@drawable/ic_arrow_back"
+            app:iconPadding="0dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/primary_brand" />
+
+        <TextView
+            android:id="@+id/tvSeatCinemaName"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="24dp"
-            android:paddingTop="16dp">
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-black"
+            android:maxLines="1"
+            android:text="HAUI Minh Khai"
+            android:textColor="@color/primary_brand"
+            android:textSize="17sp" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBackSeat"
-                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                app:backgroundTint="@color/white"
-                app:icon="@android:drawable/ic_menu_revert"
-                app:iconPadding="0dp"
-                app:iconSize="18dp"
-                app:iconTint="@color/primary_brand" />
+        <TextView
+            android:id="@+id/tvHoldTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_seat_held"
+            android:paddingHorizontal="9dp"
+            android:paddingVertical="4dp"
+            android:text="⏳ 05:00"
+            android:textColor="#6D28D9"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:orientation="vertical">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSeatHome"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            app:backgroundTint="@color/white"
+            app:icon="@drawable/ic_nav_home"
+            app:iconPadding="0dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/primary_brand" />
+    </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvSeatMovieTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-black"
-                    android:text="Movie Title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp" />
+    <!-- White Auditorium Canvas -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="10dp">
 
-                <TextView
-                    android:id="@+id/tvSeatShowtimeInfo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Time | Room"
-                    android:textColor="@color/text_muted"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
+        <!-- Curved Magenta Screen Arc -->
+        <ImageView
+            android:layout_width="260dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center_horizontal"
+            android:contentDescription="Màn hình"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_cinema_screen_arc" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
             android:gravity="center"
+            android:letterSpacing="0.25"
             android:text="MÀN HÌNH"
-            android:textColor="@color/text_muted"
-            android:textSize="10sp"
-            android:letterSpacing="0.4" />
+            android:textColor="#64748B"
+            android:textSize="12sp" />
 
-        <View
+        <!-- Top Door Row: Exit near Screen -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="6dp"
-            android:layout_marginHorizontal="64dp"
-            android:layout_marginTop="8dp"
-            android:background="@color/primary_brand" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="end"
+            android:orientation="horizontal">
 
-        <!-- Custom Zoomable Container for the Seat Grid -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_door_exit"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:text="CỬA RA ↗"
+                android:textColor="#DC2626"
+                android:textSize="9sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Zoomable Pastel Seat Grid -->
         <FrameLayout
             android:id="@+id/zoom_container"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"
-            android:layout_marginTop="24dp">
-            
+            android:layout_marginTop="4dp"
+            android:layout_weight="1">
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvSeats"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginHorizontal="16dp"
+                android:clipToPadding="false"
                 android:overScrollMode="never" />
         </FrameLayout>
 
+        <!-- Bottom Door Row: Entrance at Back -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="horizontal"
-            android:paddingVertical="16dp">
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/bg_seat_available" android:layout_marginEnd="8dp"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Trống" android:textColor="@color/text_muted" android:textSize="11sp" android:layout_marginEnd="20dp"/>
-
-            <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/bg_seat_selected" android:layout_marginEnd="8dp"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đang chọn" android:textColor="@color/text_muted" android:textSize="11sp" android:layout_marginEnd="20dp"/>
-
-            <View android:layout_width="12dp" android:layout_height="12dp" android:background="@drawable/bg_seat_occupied" android:layout_marginEnd="8dp"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Đã đặt" android:textColor="@color/text_muted" android:textSize="11sp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_door_entrance"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="2dp"
+                android:text="↑ CỬA VÀO"
+                android:textColor="#15803D"
+                android:textSize="9sp"
+                android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
 
-    <com.google.android.material.card.MaterialCardView
+    <!-- Thin Top Divider before Legend -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E2E8F0" />
+
+    <!-- MoMo-style Horizontal Scrollable Legend Strip -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="6dp">
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_seat_occupied" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:text="Đã đặt"
+                android:textColor="#334155"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_seat_selected" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:text="Ghế bạn chọn"
+                android:textColor="#334155"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_seat_held" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:text="Đang giữ"
+                android:textColor="#6D28D9"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_seat_available" />
+            <TextView
+                android:id="@+id/tvLegendStandard"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:text="Ghế thường"
+                android:textColor="#334155"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_seat_vip" />
+            <TextView
+                android:id="@+id/tvLegendVip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="14dp"
+                android:text="Ghế VIP"
+                android:textColor="#334155"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="18dp"
+                android:layout_height="14dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_seat_couple" />
+            <TextView
+                android:id="@+id/tvLegendCouple"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ghế Couple"
+                android:textColor="#334155"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Clickable "Xem chi tiết" link -->
+    <TextView
+        android:id="@+id/tvSeatInfoDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:gravity="center"
+        android:paddingTop="2dp"
+        android:paddingBottom="10dp"
+        android:text="Xem chi tiết bảng giá và thông tin ghế"
+        android:textColor="#334155"
+        android:textSize="12sp" />
+
+    <!-- Subtle Section Separator -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="6dp"
+        android:background="#F1F5F9" />
+
+    <!-- Bottom Movie & Payment Panel (MoMo Style) -->
+    <LinearLayout
         android:id="@+id/layoutBottomPayment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        app:cardBackgroundColor="@color/bg_surface"
-        app:cardCornerRadius="0dp"
-        app:cardElevation="16dp"
-        app:strokeWidth="0dp">
+        android:background="@color/white"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp">
 
+        <!-- Movie Title + Age Badge + Đổi suất -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="20dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_age_badge"
+                android:paddingHorizontal="6dp"
+                android:paddingVertical="2dp"
+                android:text="13+"
+                android:textColor="@color/white"
+                android:textSize="11sp"
+                android:textStyle="bold" />
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilPromo"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:hint="Mã giảm giá"
-                    app:boxStrokeColor="@color/primary_brand">
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etPromoCode"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:paddingVertical="12dp" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnSelectVoucher"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="Chọn"
-                    app:cornerRadius="8dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnApplyPromo"
-                    style="@style/Widget.MaterialComponents.Button"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:text="Áp dụng"
-                    app:backgroundTint="@color/primary_brand"
-                    app:cornerRadius="8dp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:id="@+id/tvSeatMovieTitle"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-black"
+                android:maxLines="1"
+                android:text="Movie Title"
+                android:textColor="#0F172A"
+                android:textSize="16sp" />
 
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Tạm tính"
-                        android:textColor="@color/text_muted"
-                        android:textSize="12sp" />
-
-                    <TextView
-                        android:id="@+id/tvTotalPrice"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="sans-serif-black"
-                        android:text="0 đ"
-                        android:textColor="@color/text_primary"
-                        android:textSize="22sp" />
-                </LinearLayout>
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnCheckout"
-                    android:layout_width="160dp"
-                    android:layout_height="56dp"
-                    android:text="Đặt vé"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/accent_orange"
-                    app:cornerRadius="12dp" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvChangeShowtime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="10dp"
+                android:paddingVertical="4dp"
+                android:text="Đổi suất"
+                android:textColor="@color/accent_orange"
+                android:textSize="14sp"
+                android:textStyle="bold" />
         </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-</RelativeLayout>
+
+        <!-- Showtime & Room Line -->
+        <TextView
+            android:id="@+id/tvSeatShowtimeInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="18:00 | 2026-06-15 | Phòng P01 | 2D Phụ đề"
+            android:textColor="#475569"
+            android:textSize="13sp" />
+
+        <!-- Selected Seats + Promo Trigger -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvSelectedSeatsSummary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Chưa chọn ghế"
+                android:textColor="#64748B"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvSelectCombo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_zone_vip"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="4dp"
+                android:text="🍿 Bỏng nước"
+                android:textColor="#B45309"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSelectPromo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_zone_standard"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:text="+ Mã giảm giá"
+                android:textColor="@color/primary_brand"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Tạm tính Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Tạm tính"
+                android:textColor="#334155"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvTotalPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:text="0đ"
+                android:textColor="@color/text_primary"
+                android:textSize="19sp" />
+        </LinearLayout>
+
+        <!-- Full-Width Vibrant Orange CTA Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCheckout"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:text="Tiếp tục"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/accent_orange"
+            app:cornerRadius="12dp" />
+    </LinearLayout>
+</LinearLayout>

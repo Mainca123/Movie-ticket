@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<TextView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/tvSeat"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="44dp"
-    android:layout_margin="4dp"
-    android:gravity="center"
-    android:text="A1"
-    android:textColor="@color/text_primary"
-    android:textSize="12sp"
-    android:textStyle="bold"
-    android:background="@drawable/bg_seat_available" />
+    android:layout_height="wrap_content"
+    android:padding="2.5dp">
+
+    <TextView
+        android:id="@+id/tvSeat"
+        android:layout_width="match_parent"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_seat_available"
+        android:gravity="center"
+        android:text="A1"
+        android:textColor="@color/primary_brand"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+</FrameLayout>

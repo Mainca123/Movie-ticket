@@ -3,19 +3,19 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Beta Cinemas Style Palette -->
+    <!-- HAUI Cinemas - Report Theme Palette (Navy Blue + Vibrant Orange) -->
     <color name="bg_main">#F8FAFC</color>
     <color name="bg_surface">#FFFFFF</color>
     <color name="bg_surface_variant">#F1F5F9</color>
 
-    <!-- Brand Colors -->
+    <!-- Primary Brand Colors (Deep Navy Blue + Vibrant Orange) -->
     <color name="primary_brand">#003A78</color>
     <color name="primary_brand_dark">#002855</color>
     <color name="accent_orange">#FF5A00</color>
     <color name="accent_orange_dark">#EA580C</color>
-    
-    <!-- Legacy/Compatible Colors -->
-    <color name="cinema_red">#FF5A00</color> <!-- Map red to our new accent orange -->
+
+    <!-- Compatible Brand Aliases -->
+    <color name="cinema_red">#FF5A00</color>
     <color name="electric_blue">#003A78</color>
     <color name="cinema_gold">#F5C518</color>
 
@@ -28,7 +28,7 @@
     <color name="seat_available">#E2E8F0</color>
     <color name="seat_selected">#FF5A00</color>
     <color name="seat_occupied">#94A3B8</color>
-    
+
     <!-- Navigation -->
-    <color name="nav_item_selected">#003A78</color>
+    <color name="nav_item_selected">#FF5A00</color>
 </resources>

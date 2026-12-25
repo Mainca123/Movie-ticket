@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="24dp"
+    android:viewportWidth="28"
+    android:viewportHeight="24">
+    <!-- Signature colorful Beta Cinemas geometric accents -->
+    <path
+        android:fillColor="#FACC15"
+        android:pathData="M5,7m-3.5,0a3.5,3.5 0,1 1,7 0a3.5,3.5 0,1 1,-7 0" />
+    <path
+        android:fillColor="#84CC16"
+        android:pathData="M14,4 L24,7.5 L15.5,14 Z" />
+    <path
+        android:fillColor="#F472B6"
+        android:pathData="M6,13.5 L15,15.5 L13.5,22 L4.5,20 Z" />
+</vector>

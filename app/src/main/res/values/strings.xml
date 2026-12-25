@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">QuanLyRapChieuPhim</string>
+    <string name="app_name">HAUI Cinemas</string>
+    <string name="widget_cinema_label">HAUI Cinemas - Phim Đang Chiếu</string>
+    <string name="widget_cinema_description">Xem nhanh phim đang chiếu, suất chiếu và mở đặt vé HAUI Cinemas ngay từ màn hình chính.</string>
 </resources>
